@@ -1,4 +1,3 @@
-// Immutable by design the logging pipeline cannot corrupt this
 public record EnrollmentRecord(string StudentId, string CourseCode, DateTime EnrolledAt);
 
 public class Course
@@ -11,7 +10,7 @@ public class Course
             ? value
             : throw new ArgumentException("Title cannot be empty or whitespace.", nameof(value));
     }
-    // C# 14 Auto-property validation using 'field'
+
     public int Capacity
     {
         get;
@@ -19,6 +18,7 @@ public class Course
             ? value
             : throw new ArgumentOutOfRangeException(nameof(value), "System constraint: Capacity must be greater than zero.");
     }
+
     public int EnrolledCount { get; set; }
 }
 
@@ -32,6 +32,7 @@ public class Student
             ? value
             : throw new ArgumentException("Name cannot be empty or whitespace.", nameof(value));
     }
+
     public int Age
     {
         get;
@@ -39,6 +40,7 @@ public class Student
             ? value
             : throw new ArgumentOutOfRangeException(nameof(value), "Age must be between 16 and 100.");
     }
+
     public decimal GPA
     {
         get;
@@ -59,6 +61,7 @@ public class Quiz : IGradable
     public required string Title { get; init; }
     public required int CorrectAnswers { get; init; }
     public required int TotalQuestions { get; init; }
+
     public decimal CalculateGrade()
     {
         if (TotalQuestions == 0) return 0m;
@@ -71,9 +74,9 @@ public class LabAssignment : IGradable
     public required string Title { get; init; }
     public required decimal FunctionalityScore { get; init; }
     public required decimal CodeQualityScore { get; init; }
+
     public decimal CalculateGrade()
     {
-        // 70% functionality, 30% code quality
         return (FunctionalityScore * 0.7m) + (CodeQualityScore * 0.3m);
     }
 }
